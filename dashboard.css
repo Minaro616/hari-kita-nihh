@@ -1,0 +1,969 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #a8ded9 0%, #70b4e6 50%, #4ca1af 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Liquid Bulatan di Background (Wallpaper iOS) */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.8;
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #e0f2fe;
+    top: 10%;
+    left: 10%;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: #38bdf8;
+    bottom: 5%;
+    right: 5%;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* Animasi Awal Masuk (Fade-In) */
+.fade-in {
+    animation: fadeInPage 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.main-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    padding: 50px 30px;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1),
+                inset 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Gaya Tulisan Judul "Gifts for you" */
+.title {
+    color: #ffffff;
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Grid Layout Horizontal 3 Kolom */
+.gifts-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Gaya Kartu Pilihan ala Kaca iOS Kecil */
+.gift-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 20px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    box-shadow: inset 0 4px 6px rgba(255,255,255,0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gift-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gift-card:active {
+    transform: scale(0.92);
+}
+
+.gift-icon {
+    font-size: 3rem; 
+    margin-bottom: 12px;
+}
+
+.gift-label {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* ========================================== */
+/* STYLING OVERLAY & POP-UP (LIQUID GLASS) */
+/* ========================================== */
+.content-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.content-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.content-box {
+    background: rgba(255, 255, 255, 0.8);
+    color: #334155;
+    padding: 30px;
+    border-radius: 24px;
+    width: 85%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    transform: scale(0.7);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.content-overlay.active .content-box {
+    transform: scale(1);
+}
+
+.content-box h2 {
+    color: #0369a1;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.content-box p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.btn-close {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-close:active {
+    transform: scale(0.95);
+}
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #a8ded9 0%, #70b4e6 50%, #4ca1af 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek iOS Background Wallpaper */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.8;
+    animation: float 8s infinite alternate ease-in-out;
+}
+body::before { width: 300px; height: 300px; background: #e0f2fe; top: 10%; left: 10%; }
+body::after { width: 400px; height: 400px; background: #38bdf8; bottom: 5%; right: 5%; animation-delay: -4s; }
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* Animasi Transisi Halaman (Fade-In) */
+.fade-in {
+    animation: fadeInPage 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Kontainer Utama Kaca */
+.main-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    padding: 50px 30px;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    color: #ffffff;
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* Menu Grid Horizontal */
+.gifts-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.gift-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 25px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.gift-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.35); }
+.gift-card:active { transform: scale(0.92); }
+.gift-icon { font-size: 3rem; margin-bottom: 12px; }
+.gift-label { color: #ffffff; font-size: 0.95rem; font-weight: 600; }
+
+/* Detail Halaman Konten */
+.page-title {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+.page-body p {
+    color: #ffffff;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: justify;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tombol Kembali (iOS Style Back Button) */
+/* ========================================================== */
+/* STYLE TOMBOL BACK TEBAL, LIQUID GLASS, & AGAK KE BAWAH    */
+/* ========================================================== */
+
+.btn-back, .back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Tebalkan teks tombol */
+    font-weight: 700; 
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    text-transform: uppercase;
+    
+    /* Ukuran tombol */
+    padding: 12px 28px;
+    
+    /* 🎯 KUNCI UTAMA: Ditambah margin-top agar posisinya turun agak ke bawah */
+    margin-top: 25px; 
+    margin-bottom: 10px;
+    
+    cursor: pointer;
+    position: relative; /* Diubah dari absolute agar mengikuti alur konten di bawah teks */
+    top: auto;
+    left: auto;
+    z-index: 10;
+    
+    /* Base Glassmorphism Efek */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border-radius: 50px; /* Bentuk kapsul liquid melengkung halus */
+    
+    /* Efek Liquid Glass Border (Glow border transparan ganda) */
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.15),
+        inset 0 0 12px rgba(255, 255, 255, 0.25);
+        
+    /* Transisi Animasi Mulus */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Efek Saat Tombol Back Disentuh / Hover */
+.btn-back:hover, .back-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.3);
+    
+    /* Membuat border kaca terlihat lebih menyala (liquid glow) */
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 12px 40px 0 rgba(255, 255, 255, 0.25),
+        inset 0 0 18px rgba(255, 255, 255, 0.4);
+        
+    /* Efek sedikit membesar saat diarahkan kursor */
+    transform: translateY(-2px) scale(1.03); 
+}
+
+/* Efek Saat Tombol Back Diklik / Tekan */
+.btn-back:active, .back-btn:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 
+        0 4px 15px 0 rgba(31, 38, 135, 0.2),
+        inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #a8ded9 0%, #70b4e6 50%, #4ca1af 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efek iOS Background Wallpaper Dynamic Blobs */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.8;
+    animation: float 8s infinite alternate ease-in-out;
+}
+body::before { width: 300px; height: 300px; background: #e0f2fe; top: 10%; left: 10%; }
+body::after { width: 400px; height: 400px; background: #38bdf8; bottom: 5%; right: 5%; animation-delay: -4s; }
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* Animasi Fade-In Lembut Saat Masuk Page */
+/* ========================================================== */
+/* EFEK BLUR TRANSISI HALUS SAAT HALAMAN BARU DIBUKA        */
+/* ========================================================== */
+
+/* Pastikan class ini membungkus kontainer utama di setiap file HTML (seperti class="main-container fade-in") */
+.fade-in {
+    animation: fadeInBlur 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInBlur {
+    0% {
+        opacity: 0;
+        filter: blur(15px);       /* Mulai dengan blur tebal */
+        transform: scale(0.96);    /* Sedikit mengecil untuk efek transisi pop-up */
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);        /* Blur hilang sepenuhnya */
+        transform: scale(1);       /* Kembali ke ukuran normal */
+    }
+}
+
+/* Kotak Wadah Kaca Utama */
+.main-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 700px; /* Diubah dari 600px ke 700px agar lebih luas */
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    padding: 60px 30px;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+}
+
+/* Judul Khas "Gifts for you" */
+.title {
+    color: #ffffff;
+    font-size: 2.3rem;
+    font-weight: 500;
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+/* Flexbox Horizontal 3 Kolom */
+.gifts-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Desain Kartu Menu */
+.gift-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 25px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.gift-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.3); }
+.gift-card:active { transform: scale(0.92); }
+
+/* Pengaturan Frame Ukuran Gambar */
+.gift-icon {
+    width: 75px;        /* Mengatur lebar frame gambar */
+    height: 75px;       /* Mengatur tinggi frame gambar */
+    font-size: 3rem;    /* Muncul otomatis berupa emoji jika gambar gagal load */
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pengaturan Khusus Gambar di Dalam Frame */
+.gift-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Gambar proporsional dan tidak terpotong/gepeng */
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)); /* Efek shadow halus pada asset gambar */
+}
+
+/* Label Teks Menu */
+.gift-label {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.gift-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Menambahkan efek outline putih tegas setebal 2px di sekeliling gambar transparan */
+    filter: drop-shadow(1px 0px 0px #c0daff) 
+            drop-shadow(-1px 0px 0px #c0daff) 
+            drop-shadow(0px 1px 0px #c0daff) 
+            drop-shadow(0px -1px 0px #c0daff)
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15)); 
+}
+
+/* ========================================== */
+/* PENGATURAN GAMBAR DI SAMPING TEKS MESSAGE */
+/* ========================================== */
+
+/* Membuat pembungkus teks dan gambar menjadi flexbox (bersebelahan) */
+.message-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Menghilangkan background bawaan p lama agar tidak double kotak */
+.page-body p {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Mengatur area bingkai foto */
+.message-image {
+    flex: 0.8;
+    width: 100%;
+    max-height: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Mengatur foto di dalam bingkai */
+.message-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Foto otomatis memotong rapi sesuai bingkai tanpa gepeng */
+}
+
+/* Responsive: Jika dibuka di HP yang layarnya kecil, posisi foto otomatis pindah ke bawah teks */
+@media (max-width: 480px) {
+    .message-image {
+        max-height: 200px;
+    }
+}
+
+/* ========================================================== */
+/* FIX TATA LETAK TEKS MENGELILINGI GAMBAR + BISA DI-SCROLL  */
+/* ========================================================== */
+
+/* Kontainer utama pembungkus surat */
+.message-scroll-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px 20px 25px 25px; /* Kanan dikurangi sedikit untuk ruang scrollbar */
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* Pengaturan Scroll */
+    max-height: 380px;         /* Batas tinggi maksimal box agar tidak kepanjangan */
+    overflow-y: auto;          /* Aktifkan scroll vertikal jika teks melimpah */
+    text-align: justify;       /* Membuat tulisan rata kanan-kiri yang rapi */
+}
+
+/* Kustomisasi Tampilan Scrollbar agar Estetik Ala iOS */
+.message-scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+.message-scroll-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.message-scroll-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+/* Mengatur bingkai foto agar mengapung di pojok kanan atas */
+.message-image {
+    float: right;              /* Membuat gambar mengapung di kanan */
+    width: 130px;              /* Lebar foto yang pas agar teks tidak kesempitan */
+    height: 160px;             /* Tinggi foto */
+    margin-left: 15px;         /* Jarak pembatas antara teks di sebelah kiri gambar */
+    margin-bottom: 10px;       /* Jarak pembatas jika teks menyelip di bawah gambar */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Mengatur foto di dalam bingkai agar tidak gepeng */
+.message-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Menghapus gaya bawaan paragraf lama */
+.message-scroll-box p {
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+    border: none !important;
+}
+
+/* Menangani tampilan di handphone layar kecil */
+@media (max-width: 480px) {
+    .message-scroll-box {
+        max-height: 320px;     /* Sedikit lebih pendek di layar HP */
+    }
+    .message-image {
+        width: 110px;          /* Mengecilkan sedikit ukuran gambar di HP */
+        height: 140px;
+    }
+}
+
+/* ========================================================== */
+/*   EFEK FONT ROMANTIS & STYLE MEMIKAT UNTUK SURAT CINTA     */
+/* ========================================================== */
+
+.romantic-text {
+    font-family: 'Playfair Display', Georgia, serif; /* Font romantis klasik nan elegan */
+    color: #ffffff;
+    font-size: 1.1rem; /* Sedikit lebih besar agar nyaman dibaca */
+    line-height: 1.8;  /* Jarak antar baris lebih renggang agar mata tidak lelah */
+    margin: 0;
+    padding: 0;
+    background: none !important;
+    border: none !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Tulisan miring (italic) dibuat sedikit lebih bersinar */
+.romantic-text em {
+    font-style: italic;
+    color: #e0f2fe; 
+    font-weight: 500;
+}
+
+/* Efek Huruf Pertama Besar (Drop Cap) ala Novel Romantis */
+.first-letter {
+    font-size: 3.5rem;
+    float: left;
+    line-height: 0.8;
+    margin-top: 8px;
+    margin-right: 8px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Modifikasi kotak scroll agar terasa lebih intim */
+.message-scroll-box {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px 20px 30px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    max-height: 400px;
+    overflow-y: auto;
+    text-align: justify;
+    backdrop-filter: blur(5px);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap');
+
+/* ========================================== */
+/*    STYLE MEMORIES GALERI & TYPO ABSTRAK    */
+/* ========================================== */
+
+/* Kepala Header Tipografi Abstrak */
+.abstract-header {
+    position: relative;
+    text-align: left;
+    margin-bottom: 35px;
+    padding-left: 10px;
+}
+
+.abs-word {
+    display: inline-block;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.abs-word.w-1 {
+    font-family: -apple-system, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    text-transform: lowercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: -5px;
+    opacity: 0.8;
+}
+
+.abs-word.w-2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    
+    /* Efek Glow Putih Bersinar Lembut */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 
+                 0 0 20px rgba(255, 255, 255, 0.4),
+                 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+
+.abs-word.w-3 {
+    font-family: -apple-system, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    margin-left: 10px;
+    opacity: 0.7;
+}
+
+.abs-word.w-4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    display: block;
+    margin-top: -10px;
+    padding-left: 60px;
+    color: #e0f2fe;
+    
+    /* Efek Glow Kebiruan Sesuai Tema Cerah */
+    text-shadow: 0 0 12px rgba(224, 242, 254, 0.8), 
+                 0 0 25px rgba(56, 189, 248, 0.5);
+}
+
+.abs-subtitle {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* Kotak Scroll Agar Muat Banyak Foto tanpa Merusak Box */
+.memories-scroll-box {
+    max-height: 440px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Kustomisasi Scrollbar */
+.memories-scroll-box::-webkit-scrollbar { width: 5px; }
+.memories-scroll-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 10px; }
+
+/* Grid Foto Asimetris (Masonry Style / Estetik) */
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Membagi 2 kolom */
+    gap: 20px;
+}
+
+/* Kartu Foto Individual */
+.memory-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Membuat beberapa kartu menjadi lebih panjang (Efek Estetik) */
+.card-tall {
+    grid-row: span 2;
+}
+
+/* Bingkai Gambar di Dalam Kartu */
+.image-frame {
+    width: 100%;
+    height: 160px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card-tall .image-frame {
+    height: 380px; /* Gambar pada kartu panjang otomatis menyesuaikan */
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tipografi Abstrak di Bawah Masing-masing Gambar */
+.card-typo {
+    /* Mengubah font ke Sans-Serif modern yang sangat bersih & mudah dibaca */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;          /* Sedikit diperbesar dari 0.75rem agar jelas */
+    font-weight: 600;            /* Dibuat sedikit tebal agar tegas */
+    color: rgba(255, 255, 255, 0.95); /* Diperjelas warnanya agar kontras dengan background */
+    text-transform: uppercase;   /* Diubah jadi huruf besar semua agar rapi seperti label galeri */
+    margin-top: 12px;
+    text-align: left;
+    letter-spacing: 1px;         /* Jarak antar huruf yang pas */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Tombol Back Atas */
+.back-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: block;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+.back-btn:hover { color: #ffffff; }
+
+/* Responsive untuk HP agar grid tidak terlalu sempit */
+@media (max-width: 480px) {
+    .memories-grid {
+        grid-template-columns: 1fr; /* Menjadi 1 kolom jika di layar kecil */
+    }
+    .card-tall .image-frame {
+        height: 250px;
+    }
+}
+
+.memory-text-card .quote-tag, 
+.memory-text-card .quote-number {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.5px;
+}    
+
+/* ========================================================== */
+/*     EFEK MENU MUNCUL SATU PER SATU (STAGGERED DELAY)       */
+/* ========================================================== */
+
+/* Kondisi awal kartu menu sebelum animasi berjalan */
+.gift-card {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px); /* Efek muncul sedikit mendaki dari bawah */
+    animation: fadeInUpBlur 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Mengatur jeda waktu (delay) antrean masing-masing tombol */
+.item-1 { animation-delay: 0.3s; }
+.item-2 { animation-delay: 0.5s; }
+.item-3 { animation-delay: 0.7s; }
+/* Jika ada tombol keempat, tinggal tambahkan .item-4 { animation-delay: 0.9s; } */
+
+/* Keyframes animasi transisi pop-up blur */
+@keyframes fadeInUpBlur {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+    }
+}
+
+/* ========================================================== */
+/* STYLE TOMBOL YOUTUBE LIQUID GLASS                         */
+/* ========================================================== */
+.yt-container {
+    margin-top: 30px; /* 🎯 Membuat posisi tombol bergeser agak ke bawah */
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-yt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    
+    /* Tebalkan teks tombol */
+    font-weight: 700; 
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    
+    /* Ukuran tombol */
+    padding: 14px 32px;
+    border-radius: 50px; /* Kapsul liquid melengkung halus */
+    cursor: pointer;
+    
+    /* Base Glassmorphism Rona Merah YouTube */
+    background: rgba(239, 68, 68, 0.25);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    
+    /* Efek Liquid Glass Border Tebal */
+    border: 2px solid rgba(255, 100, 100, 0.5);
+    box-shadow: 
+        0 8px 32px 0 rgba(239, 68, 68, 0.15),
+        inset 0 0 12px rgba(255, 255, 255, 0.25);
+        
+    /* Transisi Gerakan Mulus */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Efek Saat Tombol Disentuh / Hover */
+.btn-yt:hover {
+    background: rgba(239, 68, 68, 0.45);
+    border-color: rgba(255, 150, 150, 0.8);
+    box-shadow: 
+        0 12px 40px 0 rgba(239, 68, 68, 0.35),
+        inset 0 0 18px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px) scale(1.03); 
+}
+
+/* Efek Saat Tombol Diklik / Tekan */
+.btn-yt:active {
+    transform: translateY(1px) scale(0.97);
+}

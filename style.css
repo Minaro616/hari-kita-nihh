@@ -1,0 +1,299 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a8ded9 0%, #70b4e6 50%, #4ca1af 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efek Liquid Bulatan di Background (Ala iOS Wallpaper) */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.8;
+    animation: float 8s infinite alternate ease-in-out;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #e0f2fe;
+    top: 10%;
+    left: 10%;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: #38bdf8;
+    bottom: 5%;
+    right: 5%;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* Kaca Liquid Utama (Glassmorphism) */
+.glass-card {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1),
+                inset 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+p {
+    color: #f0f9ff;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Timer Box iOS Style */
+.timer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.time-box {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 12px 5px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 4px 6px rgba(255,255,255,0.1);
+}
+
+.time-box .num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.time-box .label {
+    font-size: 0.75rem;
+    color: #e0f2fe;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* Animasi Tombol ala iPhone */
+.btn-action {
+    background: #ffffff;
+    color: #0284c7;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    outline: none;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4);
+    background: #f0f9ff;
+}
+
+.btn-action:active {
+    transform: scale(0.92);
+    box-shadow: 0 5px 10px rgba(14, 165, 233, 0.2);
+}
+
+/* Pop-up Overlay & Box */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-box {
+    background: rgba(255, 255, 255, 0.75);
+    width: 85%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    transform: scale(0.7);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.popup-overlay.active .popup-box {
+    transform: scale(1);
+}
+
+.popup-box h2 {
+    color: #0369a1;
+    margin-bottom: 15px;
+}
+
+.popup-box p {
+    color: #334155;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.btn-close {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-close:active {
+    transform: scale(0.95);
+}
+
+/* Tambahkan kode ini di bagian paling bawah file style.css kamu */
+
+.btn-action:disabled {
+    background: rgba(255, 255, 255, 0.4);
+    color: rgba(2, 132, 199, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ========================================================== */
+/* EFEK BLUR TRANSISI HALUS SAAT HALAMAN BARU DIBUKA        */
+/* ========================================================== */
+
+/* Pastikan class ini membungkus kontainer utama di setiap file HTML (seperti class="main-container fade-in") */
+.fade-in {
+    animation: fadeInBlur 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInBlur {
+    0% {
+        opacity: 0;
+        filter: blur(15px);       /* Mulai dengan blur tebal */
+        transform: scale(0.96);    /* Sedikit mengecil untuk efek transisi pop-up */
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);        /* Blur hilang sepenuhnya */
+        transform: scale(1);       /* Kembali ke ukuran normal */
+    }
+}
+
+/* ========================================================== */
+/*     ANIMASI FADE IN BLUR & MUNCUL BERGANTIAN (INDEX)       */
+/* ========================================================== */
+
+/* Efek blur transisi untuk kartu utama saat pertama kali dimuat */
+.fade-in {
+    animation: fadeInBlurMain 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInBlurMain {
+    0% {
+        opacity: 0;
+        filter: blur(15px);
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+    }
+}
+
+/* Set kondisi awal semua item agar tersembunyi dengan efek blur */
+.idx-1, .idx-2, .idx-3, .idx-4, .idx-5, .idx-6, .idx-7 {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(15px);
+    animation: fadeInUpBlurItems 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Rantai Jeda Waktu Muncul (Staggered Delay) */
+.idx-1 { animation-delay: 0.3s; } /* Judul */
+.idx-2 { animation-delay: 0.5s; } /* Deskripsi teks */
+
+/* Bagian Timer muncul berurutan dari kiri ke kanan */
+.idx-3 { animation-delay: 0.7s; } /* Kotak Hari */
+.idx-4 { animation-delay: 0.85s; } /* Kotak Jam */
+.idx-5 { animation-delay: 1.0s; } /* Kotak Menit */
+.idx-6 { animation-delay: 1.15s; } /* Kotak Detik */
+
+/* Tombol muncul paling terakhir setelah semua beres */
+.idx-7 { animation-delay: 1.4s; } 
+
+/* Keyframes untuk masing-masing elemen */
+@keyframes fadeInUpBlurItems {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+    }
+}

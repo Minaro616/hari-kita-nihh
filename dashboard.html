@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gifts For You 💙</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="main-container fade-in">
+        <h1 class="title">Gifts for you</h1>
+        
+        <div class="gifts-grid">
+            
+            <div class="gift-card item-1" onclick="navigateTo('message.html')">
+                <div class="gift-icon">
+                    <img src="gambar/mail.png" alt="Message" onerror="this.outerHTML='✉️'">
+                </div>
+                <div class="gift-label">Message</div>
+            </div>
+
+            <div class="gift-card item-2" onclick="navigateTo('memories.html')">
+                <div class="gift-icon">
+                    <img src="gambar/bunga.png" alt="Memories" onerror="this.outerHTML='🧸'">
+                </div>
+                <div class="gift-label">Memories</div>
+            </div>
+
+            <div class="gift-card item-3" onclick="navigateTo('foryou.html')">
+                <div class="gift-icon">
+                    <img src="gambar/beruang.png" alt="Flowers" onerror="this.outerHTML='💐'">
+                </div>
+                <div class="gift-label">For You</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+<audio id="bgMusic" src="musik.mp3" loop></audio>
+</body>
+</html>
