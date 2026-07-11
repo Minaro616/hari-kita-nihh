@@ -1,7 +1,7 @@
 // ==========================================
 // 1. PENGATURAN TIMER HITUNG MUNDUR (COUNTDOWN)
 // ==========================================
-const targetDate = new Date("July 12, 2026 19:40:00").getTime();
+const targetDate = new Date("July 12, 2026 02:14:00").getTime();
 
 function updateCountdown() {
     const now = new Date().getTime();
